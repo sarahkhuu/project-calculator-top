@@ -37,6 +37,13 @@ operandButtons.forEach((operandButton) => {
     })
 });
 
+const decimalButton = document.querySelector('.decimal');
+decimalButton.addEventListener('click', () => {
+    let bigNumber = bigNumberDisplay.textContent;
+    if (!bigNumber.includes('.')) {
+        bigNumberDisplay.append('.');
+    }
+});
 
 function allClear() {
     smallNumberDisplay.textContent = '';
@@ -46,6 +53,7 @@ function allClear() {
 }
 
 function del() {
+
     if (bigNumberDisplay.textContent != '') {
         bigNumberDisplay.textContent = bigNumberDisplay.textContent.slice(0, -1);
     }
@@ -121,6 +129,7 @@ function enterOperand(value) {
             bigNumberDisplay.textContent = '';
         }
         else {
+            operationJustFinished = false;
             bigNumberDisplay.append(value);
         }
     }
