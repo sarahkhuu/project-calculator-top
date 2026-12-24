@@ -1,5 +1,9 @@
-let currentOperand = '';
+let operationJustFinished = false;
 const OPERANDS = ['+', '−', '÷', "\u00D7"];
+const ADD = '+';
+const SUBTRACT = '−';
+const MULTIPLY = "\u00D7";
+const DIVIDE = '÷';
 
 const smallNumberDisplay = document.querySelector('.value-1');
 const bigNumberDisplay = document.querySelector('.value-2');
@@ -11,7 +15,13 @@ const delButton = document.querySelector('.del-btn');
 delButton.addEventListener('click', del);
 
 const equalButton = document.querySelector('.equal');
-equalButton.addEventListener('click', doOperation);
+equalButton.addEventListener('click', () => {
+    let result = doOperation();
+    smallNumberDisplay.textContent = '';
+    bigNumberDisplay.textContent = result;
+    operationJustFinished = true;
+    }  
+);
 
 const numberButtons = document.querySelectorAll('.num-btn');
 numberButtons.forEach((numButton) => {
@@ -27,8 +37,8 @@ operandButtons.forEach((operandButton) => {
     })
 });
 
+
 function allClear() {
-    currentOperand = '';
     smallNumberDisplay.textContent = '';
     bigNumberDisplay.textContent='';
 
@@ -42,43 +52,93 @@ function del() {
 }
 
 function doOperation() {
+    let smallNumberText = smallNumberDisplay.textContent;
+    let operation = smallNumberText.at(-1);
+    let firstNumber = Number(smallNumberText.slice(0, -1)); //make sure to check numbers for NaN
+
+    let bigNumberText = bigNumberDisplay.textContent;
+    let secondNumber = Number(bigNumberText);
+
+    switch (operation) {
+        case ADD:
+            return firstNumber + secondNumber;
+
+        case SUBTRACT:
+            return firstNumber - secondNumber;
+
+        case MULTIPLY:
+            return firstNumber * secondNumber;
+        
+        case DIVIDE:
+            return firstNumber/secondNumber;
+    }
     return;
 }
 
-
-function updateBigNumber(value) {
+function enterNumber(value) { //if user clicks a number
+    if (operationJustFinished) {
+        operationJustFinished = false;
+        allClear();
+    }
+    
     let bigNumber = bigNumberDisplay.textContent;
 
-    if (bigNumber == '') { //if string empty, only make allow input to be number
-        if (!OPERANDS.includes(value)) {
-             bigNumberDisplay.append(value);
-            return;
+    if (bigNumber == '') { //if string empty, apppend number 
+        bigNumberDisplay.append(value);
+        }
+    else {
+        let lastCharacter = bigNumber.at(-1); //if last input was operation, move that up
+        if (OPERANDS.includes(lastCharacter)) {
+            smallNumberDisplay.textContent = bigNumber;
+            bigNumberDisplay.textContent = '';
+            bigNumberDisplay.append(value);
         }
         else {
-            return;
-        }  
+            bigNumberDisplay.append(value);
+        }
+    }
+}
+
+function enterOperand(value) {
+    let bigNumber = bigNumberDisplay.textContent;
+    if (bigNumber == '') {
+        return;
     }
 
     let lastCharacter = bigNumber.at(-1);
 
-    if (!OPERANDS.includes(lastCharacter)) {
+    if (OPERANDS.includes(lastCharacter)) {
+        bigNumberDisplay.textContent = bigNumber.slice(0, -1);  //user chooses operation button when one is already set, change it to most recently chosen
         bigNumberDisplay.append(value);
         return;
     }
-
-    if (OPERANDS.includes(lastCharacter)) { //OPERATION SET (user chose add, subtract, divide, or multiply)
-        
-        if (OPERANDS.includes(value)) {
-            bigNumberDisplay.textContent = bigNumber.slice(0, -1);
-            bigNumberDisplay.append(value);
+    else {
+        let lastCharacterSmall =  (smallNumberDisplay.textContent).at(-1);
+        if (OPERANDS.includes(lastCharacterSmall)) {
+            let result = doOperation();
+            result += value;
+            smallNumberDisplay.textContent = result;
+            bigNumberDisplay.textContent = '';
         }
         else {
-            smallNumberDisplay.textContent = bigNumberDisplay.textContent;
-            bigNumberDisplay.textContent ='';
             bigNumberDisplay.append(value);
         }
-        
     }
+
+}
+
+function updateBigNumber(value) {
+
+    if (!Number.isNaN(Number(value))) {
+        enterNumber(value);
+    }
+    else {
+        if (OPERANDS.includes(value)) {
+            enterOperand(value);
+        }
+    }
+
+
 
 
 

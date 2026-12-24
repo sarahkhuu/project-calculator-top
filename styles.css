@@ -37,7 +37,7 @@ body {
 }
 
 .num-btn, .decimal {
-    background: radial-gradient(circle, rgb(232, 233, 237), rgb(147, 147, 150));
+    background: radial-gradient(circle, rgb(231, 231, 235), rgb(213, 210, 216));
 }
 
 .ac-btn, .equal {
@@ -50,15 +50,15 @@ body {
 }
 
 .equal {
-    background: radial-gradient(circle, rgb(231, 231, 235), rgb(213, 210, 216));
+    background: radial-gradient(circle, rgb(152, 157, 162), rgb(71, 74, 82));
 }
 
 .operand {
-    background: radial-gradient(circle, rgb(231, 231, 235), rgb(213, 210, 216));
+    background: radial-gradient(circle, rgb(232, 233, 237), rgb(147, 147, 150));
 }
 
 .btn {
-    font-size: large;
+    font-size: x-large;
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
