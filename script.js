@@ -78,6 +78,10 @@ function doOperation() {
             return firstNumber * secondNumber;
         
         case DIVIDE:
+            if (secondNumber == 0) {
+                alert("No.");
+                return;
+            }
             return firstNumber/secondNumber;
     }
     return;

@@ -50,7 +50,8 @@ body {
 }
 
 .equal {
-    background: radial-gradient(circle, rgb(152, 157, 162), rgb(71, 74, 82));
+    /*background: radial-gradient(circle, rgb(152, 157, 162), rgb(71, 74, 82)); */
+    background: radial-gradient(circle, rgb(182, 169, 169), rgb(128, 103, 90));
 }
 
 .operand {
@@ -60,6 +61,7 @@ body {
 .btn {
     font-size: x-large;
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold;
 }
 
 .btn:hover {
@@ -70,7 +72,7 @@ body {
     flex: 1;
     text-align: end;
     padding: 10px;
-    font-size: larger;
+    font-size: large;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
